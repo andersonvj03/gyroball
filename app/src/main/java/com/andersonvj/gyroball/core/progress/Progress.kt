@@ -19,7 +19,7 @@ interface KeyValueStore {
 }
 
 object StarRules {
-    const val TWO_STAR_FACTOR = 1.6f
+    const val TWO_STAR_FACTOR = 1.8f
 
     fun starsFor(timeSeconds: Float, parSeconds: Float): Int = when {
         timeSeconds <= parSeconds -> 3
@@ -75,6 +75,20 @@ class ProgressBook(private val store: KeyValueStore) {
             if (next > unlocked) putInt(KEY_UNLOCKED, next)
         }
         return CompletionResult(stars, timeMs, newRecord && prevBest != null, prevBest)
+    }
+
+    /**
+     * Re-rates completed levels from their best time when the star rules change.
+     * Stars never go down. [parOf] returns the par seconds of a level.
+     */
+    fun rerateStars(parOf: (Int) -> Float) {
+        val upgrades = (1..LevelSpec.LEVEL_COUNT).mapNotNull { n ->
+            val best = store.getLong(bestKey(n), 0L)
+            if (best <= 0) return@mapNotNull null
+            val stars = StarRules.starsFor(best / 1000f, parOf(n))
+            if (stars > store.getInt(starsKey(n), 0)) n to stars else null
+        }
+        if (upgrades.isNotEmpty()) store.edit { upgrades.forEach { (n, s) -> putInt(starsKey(n), s) } }
     }
 
     fun reset() = store.edit {

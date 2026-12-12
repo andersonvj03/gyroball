@@ -22,7 +22,7 @@ class Level(
 }
 
 object LevelFactory {
-    private const val SECONDS_PER_CELL = 0.45f
+    private const val SECONDS_PER_CELL = 0.6f
     private const val BASE_PAR = 2.5f
     private const val SECONDS_PER_HOLE = 0.15f
     /** Share of holes placed right next to the solution route (the rest go deeper in side branches). */

@@ -31,7 +31,7 @@
 - `Level` — `number (1..100)`, `world (1..10)`, `maze`, `start`, `goal`, `holes`, `parSeconds`. Se genera con semilla fija `level * 7919 + 1301`: **cambiar la semilla o el algoritmo cambia todos los niveles** y rompe los récords guardados.
 - Unidades físicas — 1 unidad = 1 celda. Radio de bola 0.27, grosor de pared 0.16, radio de agujero 0.30, radio de meta 0.34.
 - `Progress` — `unlocked` (máximo nivel jugable), `stars[n]` (0..3), `bestMs[n]`.
-- Estrellas — 3 si `tiempo ≤ par`, 2 si `≤ par × 1.6`, 1 al completar.
+- Estrellas — 3 si `tiempo ≤ par`, 2 si `≤ par × 1.8`, 1 al completar. `par = 2.5 s + 0.6 s × casillas de la solución + 0.15 s × agujeros`.
 
 ## Convenciones
 

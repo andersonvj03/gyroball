@@ -30,7 +30,8 @@ class ProgressBookTest {
     fun starThresholds() {
         assertEquals(3, StarRules.starsFor(10f, 10f))
         assertEquals(2, StarRules.starsFor(15f, 10f))
-        assertEquals(1, StarRules.starsFor(17f, 10f))
+        assertEquals(2, StarRules.starsFor(18f, 10f))
+        assertEquals(1, StarRules.starsFor(18.5f, 10f))
     }
 
     @Test
@@ -69,5 +70,17 @@ class ProgressBookTest {
         book.reset()
         assertEquals(1, book.load().unlocked)
         assertEquals(0, book.load().totalStars)
+    }
+
+    @Test
+    fun rerateUpgradesButNeverLowersStars() {
+        val book = ProgressBook(MemoryStore())
+        book.complete(1, 20_000, 10f) // 1 star with par 10
+        book.complete(2, 5_000, 10f) // 3 stars
+        book.rerateStars { 15f } // looser par: 20 s <= 15 * 1.8 -> 2 stars
+        assertEquals(2, book.load().starsOf(1))
+        book.rerateStars { 1f } // stricter par must not remove stars
+        assertEquals(2, book.load().starsOf(1))
+        assertEquals(3, book.load().starsOf(2))
     }
 }

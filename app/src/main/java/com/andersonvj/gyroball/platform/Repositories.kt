@@ -1,5 +1,6 @@
 package com.andersonvj.gyroball.platform
 
+import com.andersonvj.gyroball.core.level.LevelFactory
 import com.andersonvj.gyroball.core.progress.CompletionResult
 import com.andersonvj.gyroball.core.progress.KeyValueStore
 import com.andersonvj.gyroball.core.progress.ProgressBook
@@ -9,7 +10,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 class ProgressRepository(store: KeyValueStore) {
-    private val book = ProgressBook(store)
+    private val book = ProgressBook(store).apply {
+        rerateStars { LevelFactory.build(it).parSeconds }
+    }
     private val _progress = MutableStateFlow(book.load())
     val progress: StateFlow<ProgressSnapshot> = _progress.asStateFlow()
 
