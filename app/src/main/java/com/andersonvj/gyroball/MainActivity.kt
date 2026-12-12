@@ -46,7 +46,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        services.tilt.stop()
+        services.tilt.release()
         services.sound.release()
         super.onDestroy()
     }

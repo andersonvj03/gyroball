@@ -22,12 +22,30 @@ class TiltSensor(context: Context) : SensorEventListener {
     @Volatile var rawY = 0f; private set
     private var primed = false
 
+    /**
+     * Number of active users. During a screen transition (level N -> N+1) the new screen starts
+     * before the old one is disposed, so a plain stop() would turn the sensor off under the new level.
+     */
+    private var users = 0
+
     fun start() {
+        users++
+        if (users > 1) return
         primed = false
         sensor?.let { manager.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME) }
     }
 
-    fun stop() = manager.unregisterListener(this)
+    fun stop() {
+        if (users == 0) return
+        users--
+        if (users == 0) manager.unregisterListener(this)
+    }
+
+    /** Unconditional shutdown when the activity is destroyed. */
+    fun release() {
+        users = 0
+        manager.unregisterListener(this)
+    }
 
     override fun onSensorChanged(event: SensorEvent) {
         val x = -event.values[0] / SensorManager.GRAVITY_EARTH
