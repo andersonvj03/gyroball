@@ -61,6 +61,6 @@ class TiltSensor(context: Context) : SensorEventListener {
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     private companion object {
-        const val SMOOTHING = 0.3f
+        const val SMOOTHING = 0.45f
     }
 }

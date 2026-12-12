@@ -8,10 +8,16 @@ object PhysicsTuning {
     const val GOAL_RADIUS = 0.34f
 
     /** Acceleration (cells/s²) at a full 1 g tilt on a reference board [REFERENCE_COLS] wide. */
-    const val GRAVITY = 17f
-    const val MAX_SPEED = 9.5f
+    const val GRAVITY = 26f
+    const val MAX_SPEED = 11f
     /** Exponential velocity damping per second (rolling friction + air). */
-    const val FRICTION = 0.85f
+    const val FRICTION = 0.5f
+    /**
+     * Response curve applied to tilt: |t|^exp keeps the sign. Values < 1 make small tilts
+     * (the 5-15° people actually use) move the ball noticeably while full tilt stays the same.
+     */
+    const val TILT_RESPONSE_EXPONENT = 0.7f
+
     /** Bounciness against walls (0 = dead stop, 1 = perfect bounce). */
     const val RESTITUTION = 0.32f
     /** Slide friction applied along the wall while touching it. */

@@ -83,8 +83,8 @@ class PhysicsWorld(val level: Level) {
             BallState.Playing -> Unit
         }
 
-        val ax = tiltX.coerceIn(-1f, 1f) * gravity
-        val ay = tiltY.coerceIn(-1f, 1f) * gravity
+        val ax = response(tiltX) * gravity
+        val ay = response(tiltY) * gravity
         val travel = (speed + hypot(ax, ay) * dt) * dt
         val steps = ceil(travel / (T.BALL_RADIUS * T.SUBSTEP_FRACTION)).toInt().coerceIn(1, 48)
         val h = dt / steps
@@ -118,6 +118,11 @@ class PhysicsWorld(val level: Level) {
             collide() // second pass resolves corners touching two walls
             if (checkTriggers()) return
         }
+    }
+
+    private fun response(t: Float): Float {
+        val c = t.coerceIn(-1f, 1f)
+        return if (c >= 0f) c.pow(T.TILT_RESPONSE_EXPONENT) else -(-c).pow(T.TILT_RESPONSE_EXPONENT)
     }
 
     private fun collide() {
