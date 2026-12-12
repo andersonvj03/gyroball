@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GyroBall</string>
+    <string name="tagline">Inclina. Rueda. Llega.</string>
+
+    <string name="play_level">Jugar · Nivel %1$d</string>
+    <string name="levels">Niveles</string>
+    <string name="settings">Ajustes</string>
+    <string name="stars_total">%1$d / %2$d</string>
+    <string name="offline_badge">Sin conexión · 100 laberintos</string>
+
+    <string name="world_label">Mundo %1$d</string>
+    <string name="level_label">Nivel %1$d</string>
+    <string name="locked">Bloqueado</string>
+    <string name="back">Atrás</string>
+
+    <string name="pause">Pausa</string>
+    <string name="resume">Continuar</string>
+    <string name="restart">Reiniciar</string>
+    <string name="calibrate_here">Calibrar aquí</string>
+    <string name="calibrated">Posición neutra guardada</string>
+    <string name="exit_to_levels">Salir a niveles</string>
+    <string name="go">¡Ya!</string>
+    <string name="falls">%1$d</string>
+    <string name="hint_tilt">Inclina el teléfono para llevar la bola a la meta</string>
+    <string name="hint_touch">Arrastra el dedo para inclinar el tablero</string>
+    <string name="hint_holes">¡Cuidado con los agujeros!</string>
+
+    <string name="level_complete">¡Nivel superado!</string>
+    <string name="game_complete">¡Completaste los 100 laberintos!</string>
+    <string name="time">Tiempo</string>
+    <string name="best">Récord</string>
+    <string name="new_record">¡Nuevo récord!</string>
+    <string name="three_star_hint">3 ★ en %1$s o menos</string>
+    <string name="next">Siguiente</string>
+    <string name="replay">Repetir</string>
+
+    <string name="sound">Sonido</string>
+    <string name="vibration">Vibración</string>
+    <string name="sensitivity">Sensibilidad</string>
+    <string name="auto_calibrate">Calibrar al empezar cada nivel</string>
+    <string name="auto_calibrate_desc">Toma como neutra la posición en la que sostienes el teléfono durante la cuenta atrás.</string>
+    <string name="touch_control">Control táctil</string>
+    <string name="touch_control_desc">Arrastra el dedo en lugar de inclinar el teléfono.</string>
+    <string name="no_sensor">Tu dispositivo no tiene acelerómetro: se usará el control táctil.</string>
+    <string name="reset_progress">Borrar progreso</string>
+    <string name="reset_confirm_title">¿Borrar todo el progreso?</string>
+    <string name="reset_confirm_text">Se perderán las estrellas y récords de los 100 niveles. No se puede deshacer.</string>
+    <string name="delete">Borrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="about">GyroBall funciona sin Internet y no recopila datos.</string>
+    <string name="version">Versión %1$s</string>
+
+    <string-array name="world_names">
+        <item>Menta</item>
+        <item>Laguna</item>
+        <item>Melocotón</item>
+        <item>Lavanda</item>
+        <item>Arena</item>
+        <item>Salvia</item>
+        <item>Coral</item>
+        <item>Cielo</item>
+        <item>Crepúsculo</item>
+        <item>Aurora</item>
+    </string-array>
+</resources>
